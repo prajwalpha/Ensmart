@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace Smartfi
+{
+    public partial class Smartfidashboard : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+            if (!Page.IsPostBack)
+            {
+                //string cid = Request.Cookies["name"].Value;
+                string url = HttpContext.Current.Request.Url.AbsoluteUri;
+                string[] tokens = url.Split('=');
+                hdnCustomerID.Value = tokens[1];
+
+            }
+        }
+    }
+}
